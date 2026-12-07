@@ -19,4 +19,21 @@ public class ProfileValidator {
         }
         return user.getSettings().getNotifications();
     }
+
+    /**
+     * Returns a label to show the user for their notifications setting:
+     * "on", "off", or "not set" when the settings or the notifications
+     * value is missing.
+     */
+    public static String notificationLabel(User user) {
+        if (user == null
+                || user.getSettings() == null
+                || user.getSettings().getNotifications() == null) {
+            return "not set";
+        }
+        if (user.getSettings().getNotifications()) {
+            return "on";
+        }
+        return "off";
+    }
 }
